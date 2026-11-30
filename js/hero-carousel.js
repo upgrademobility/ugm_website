@@ -6,36 +6,36 @@ document.addEventListener('alpine:init', () => {
     autorotateTiming: 2500,
     items: [
         {
-            "img": "2024-11-30-inner-6.jpg",
-            "alt": "Participants at the third UpGrade Mobility Winter School"
+            "img": "2026-winterschool-1.jpg",
+            "alt": "Group photo of the UpGrade Mobility Winter School 2026 participants in a vehicle lab"
         },
         {
-            "img": "2022-11-30-inner-1.jpg",
-            "alt": "Participants at the UpGrade Mobility Winter School"
+            "img": "2026-winterschool-2.jpg",
+            "alt": "Winter School 2026 participants in safety vests in front of a tram in a depot"
         },
         {
-            "img": "2022-11-30-inner-2.jpg",
-            "alt": "Workshop session during the UpGrade Mobility Winter School"
+            "img": "2026-winterschool-3.jpg",
+            "alt": "Winter School 2026 participants visiting a mobility museum"
         },
         {
-            "img": "2024-04-18-inner-1.jpg",
-            "alt": "Doctoral researchers networking at an UpGrade Mobility event"
+            "img": "2026-winterschool-4.jpg",
+            "alt": "Talk on ride sharing during the UpGrade Mobility Winter School 2026"
         },
         {
-            "img": "2024-04-18-inner-2.jpg",
-            "alt": "Group discussion at an UpGrade Mobility graduate school event"
+            "img": "2026-winterschool-5.jpg",
+            "alt": "Doctoral researchers in a group discussion at the Winter School 2026"
         },
         {
-            "img": "2024-04-18-inner-3.jpg",
-            "alt": "Members collaborating at an UpGrade Mobility workshop"
+            "img": "2026-winterschool-6.jpg",
+            "alt": "Winter School 2026 participants in safety vests during a site visit"
         },
         {
-            "img": "2024-04-18-inner-4.jpg",
-            "alt": "Presentation at an UpGrade Mobility graduate school event"
+            "img": "2026-winterschool-7.jpg",
+            "alt": "Guided tour next to a tram during the Winter School 2026"
         },
         {
-            "img": "2024-04-18-inner-6.jpg",
-            "alt": "Social gathering of UpGrade Mobility doctoral researchers"
+            "img": "2026-winterschool-8.jpg",
+            "alt": "Presentation session at the UpGrade Mobility Winter School 2026"
         }
     ],
     init() {
