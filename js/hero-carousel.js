@@ -11,7 +11,7 @@ document.addEventListener('alpine:init', () => {
         },
         {
             "img": "2026-winterschool-2.jpg",
-            "alt": "Winter School 2026 participants in safety vests in front of a tram in a depot"
+            "alt": "Winter School 2026 participants in safety vests in front of a tram at the KVV depot"
         },
         {
             "img": "2026-winterschool-3.jpg",
@@ -27,11 +27,11 @@ document.addEventListener('alpine:init', () => {
         },
         {
             "img": "2026-winterschool-6.jpg",
-            "alt": "Winter School 2026 participants in safety vests during a site visit"
+            "alt": "Winter School 2026 participants during the visit to Daimler Buses in Mannheim"
         },
         {
             "img": "2026-winterschool-7.jpg",
-            "alt": "Guided tour next to a tram during the Winter School 2026"
+            "alt": "Guided tour next to a tram at the KVV depot during the Winter School 2026"
         },
         {
             "img": "2026-winterschool-8.jpg",
