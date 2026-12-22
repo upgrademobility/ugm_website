@@ -14,6 +14,94 @@ KIT Colors: https://raw.githubusercontent.com/camminady/kitcolors/master/example
 
 The pages use root-relative paths (`/images/...`), so opening the HTML files directly (`file://`) breaks images and links. Double-click `start-local.bat` (Windows, needs Python) — it starts a local server and opens http://localhost:8000/index.html. Close the window to stop it. Alternatively run `python -m http.server 8000` in the repo folder.
 
+## Deployment (KIT web server)
+
+The site is moving from GitHub Pages to a KIT virtual web server (SCC). GitHub stays the home of the code and history; the KIT server only serves what is pushed to it.
+
+Until the domain `upgrademobility.de` is transferred to KIT, `www.upgrademobility.de` is still served by GitHub Pages. The KIT copy is reachable as `test-www.upgrademobility.de` (needs a hosts entry until DNS is switched). After the switch: disable GitHub Pages in the repo settings, delete `CNAME`, and remove the Pages badge and wording at the top of this README.
+
+### Publishing
+
+`origin` has two push URLs (GitHub and the KIT server), so a normal push updates both:
+
+```
+git add -A
+git commit -m "..."
+git push
+```
+
+To push to only one target: `git push kit main` (KIT only). A failure of one target does not stop the other; just repeat the push.
+
+Only `main` is deployed to the web root. Other branches (e.g. `dev`) are stored on the server but not published.
+
+### How it works
+
+| What | Where |
+|------|-------|
+| Server | `svc-web-00159@web1.scc.kit.edu` (SSH, key login; KIT network or VPN required) |
+| Bare repo | `~/ugm.git` (outside the web root) |
+| Web root | `~/www.upgrademobility.de/htdocs/` (= `/home/ws/svc-web-00159/www.upgrademobility.de/htdocs/`) |
+| Network drive | `\\sccfs.scc.kit.edu\Service\Web\svc-web-00159\www.upgrademobility.de` (web root in `htdocs`) |
+| Remote `kit` | `svc-web-00159@web1.scc.kit.edu:ugm.git` |
+
+A `post-receive` hook in the bare repo runs on every push to `main`:
+
+- deletes files from the web root that were removed in the pushed commits,
+- extracts the new state into the web root,
+- skips `README.md`, `.editorconfig`, `.gitignore`, `start-local.bat` and `CNAME`.
+
+Files in the web root that are not in the repo are never touched (KIT standard files such as `awstats/`, `robots.txt`, `phpinfo.php`, and `googlec8f9eb631beb94cc.html` for Google Search Console). Do not edit files directly on the server or the network drive; the next push of a changed file overwrites them and the repo would drift from the live site.
+
+The original `index.php` ("Unconfigured Server") was moved to `~/old-htdocs/`.
+
+### Set up from scratch
+
+Needed only if the server or the bare repo is lost. Your SSH public key must be in `~/.ssh/authorized_keys` of the web account.
+
+```
+ssh svc-web-00159@web1.scc.kit.edu "git init --bare ~/ugm.git && git -C ~/ugm.git symbolic-ref HEAD refs/heads/main"
+# copy the hook below to ~/ugm.git/hooks/post-receive and make it executable (chmod +x)
+git remote add kit svc-web-00159@web1.scc.kit.edu:ugm.git
+git remote set-url --add --push origin https://github.com/upgrademobility/ugm_website.git
+git remote set-url --add --push origin svc-web-00159@web1.scc.kit.edu:ugm.git
+git push kit main
+```
+
+Hook (`~/ugm.git/hooks/post-receive`, Unix line endings):
+
+```bash
+#!/bin/bash
+set -e
+WEBROOT="$HOME/www.upgrademobility.de/htdocs"
+ZERO=0000000000000000000000000000000000000000
+
+while read -r old new ref; do
+  [ "$ref" = "refs/heads/main" ] || continue
+  [ "$new" != "$ZERO" ] || continue
+
+  if [ "$old" != "$ZERO" ]; then
+    git diff -z --name-only --diff-filter=D "$old" "$new" | while IFS= read -r -d '' f; do
+      rm -f -- "$WEBROOT/$f"
+    done
+  fi
+
+  git archive "$new" | tar -x -C "$WEBROOT" --anchored \
+    --exclude=README.md --exclude=.editorconfig --exclude=.gitignore \
+    --exclude=start-local.bat --exclude=CNAME
+
+  echo "Deployed $(git rev-parse --short "$new") to $WEBROOT"
+done
+```
+
+### Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| `Connection refused` / timeout on port 22 | Check KIT network or VPN, then retry. The server occasionally refuses a single connection. |
+| `Permission denied (publickey…)` | Your SSH key is not in `~/.ssh/authorized_keys` of `svc-web-00159`. |
+| Push works but the site is unchanged | Check you pushed `main`. Check the hook output ("Deployed …") in the push log. |
+| Need to see what is live | `ssh svc-web-00159@web1.scc.kit.edu "ls ~/www.upgrademobility.de/htdocs"`, or open the network drive. |
+
 ## Site structure
 
 | What | Where |
