@@ -1,8 +1,6 @@
-[![pages-build-deployment](https://github.com/upgrademobility/ugm_website/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/upgrademobility/ugm_website/actions/workflows/pages/pages-build-deployment)
-
 # UGM Website
 
-Static HTML website for the KIT Graduate School UpGrade Mobility. Edit the HTML, images, and CSS directly, then push to GitHub. [GitHub Pages](https://pages.github.com/) publishes the committed files as-is — no build step runs in CI.
+Static HTML website for the KIT Graduate School UpGrade Mobility. Edit the HTML, images, and CSS directly, then push. The committed files are published as-is on the KIT web server — no build step runs.
 
 ## Details
 
@@ -16,9 +14,7 @@ The pages use root-relative paths (`/images/...`), so opening the HTML files dir
 
 ## Deployment (KIT web server)
 
-The site is moving from GitHub Pages to a KIT virtual web server (SCC). GitHub stays the home of the code and history; the KIT server only serves what is pushed to it.
-
-Until the domain `upgrademobility.de` is transferred to KIT, `www.upgrademobility.de` is still served by GitHub Pages. The KIT copy is reachable as `test-www.upgrademobility.de` (needs a hosts entry until DNS is switched). After the switch: disable GitHub Pages in the repo settings, delete `CNAME`, and remove the Pages badge and wording at the top of this README.
+The site is served from a KIT virtual web server (SCC) at `www.upgrademobility.de`. It moved there from GitHub Pages after the domain `upgrademobility.de` was transferred to KIT. GitHub stays the home of the code and history; the KIT server only serves what is pushed to it.
 
 ### Publishing
 
@@ -115,7 +111,7 @@ done
 
 ## Add News Articles
 
-Each news item is a standalone HTML page plus a carousel card on the homepage. The workflow: copy an existing article, rename it, edit the content, add images, and add a carousel card to `index.html`. Commit and push — GitHub Pages publishes automatically.
+Each news item is a standalone HTML page plus a carousel card on the homepage. The workflow: copy an existing article, rename it, edit the content, add images, and add a carousel card to `index.html`. Commit and push — the KIT web server publishes automatically.
 
 ### Overview
 
@@ -247,4 +243,4 @@ The homepage News carousel is in `index.html`. Search for `id="news"` or `<!-- N
 | Author name | Linked name in the footer of the card |
 | Date | `<span class="text-gray-400">` in the card footer |
 
-Commit and push. GitHub Pages will publish the updated site automatically.
+Commit and push. The KIT web server will publish the updated site automatically.
